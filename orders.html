@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الطلبات</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+<script>
+const SUPABASE_URL = "https://pzjjgtyumzjeqapfejbs.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB6ampndHl1bXpqZXFhcGZlamJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM3NTYxNjEsImV4cCI6MjA3OTMzMjE2MX0.0AGqTJVzy_SYHmzv14qXeBQ05CFYz69SZdgR6f1YR3A";
+const supa = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+</script>
+
+<style>
+.order-box{background:#111;border:1px solid #333;padding:14px;margin-bottom:12px;border-radius:8px}
+.order-box h3{color:#d4af37;margin:0 0 8px 0}
+.accept-btn{background:#28a745;padding:8px 14px;border:0;color:#fff;margin-left:8px;border-radius:6px;cursor:pointer}
+.reject-btn{background:#c0392b;padding:8px 14px;border:0;color:#fff;border-radius:6px;cursor:pointer}
+</style>
+</head>
+
+<body>
+<h2>الطلبات الواردة</h2>
+<div id="orders"></div>
+
+<script>
+async function loadOrders(){
+  const {data} = await supa.from("orders").select("*").order("created_at",{ascending:false});
+  const box = document.getElementById("orders");
+  box.innerHTML = "";
+  if(!data) return;
+  data.forEach(o=>{
+    box.innerHTML += `
+      <div class="order-box">
+        <h3>طلب رقم: ${o.order_number || o.id}</h3>
+        <p>نوع: ${o.order_type}</p>
+        <p>طاولة: ${o.table_number || '—'}</p>
+        <p><b>المجموع:</b> ${o.total} د.ع</p>
+
+        <h4>المنتجات:</h4>
+        <ul>
+          ${o.items.map(i=>`<li>${i.name} × ${i.qty} — ${i.price} د.ع</li>`).join('')}
+        </ul>
+
+        <p>الحالة: <span id="status-${o.id}">${o.status}</span></p>
+
+        <button class="accept-btn" onclick="updateStatus('${o.id}','accepted')">قبول</button>
+        <button class="reject-btn" onclick="updateStatus('${o.id}','rejected')">رفض</button>
+      </div>
+    `;
+  });
+}
+
+async function updateStatus(id,status){
+  await supa.from("orders").update({status}).eq("id", id);
+  document.getElementById("status-"+id).textContent = status;
+}
+
+loadOrders();
+</script>
+</body>
+</html>

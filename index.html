@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منيو المطعم</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="script.js"></script>
+<script>
+const SUPABASE_URL = "https://pzjjgtyumzjeqapfejbs.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB6ampndHl1bXpqZXFhcGZlamJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM3NTYxNjEsImV4cCI6MjA3OTMzMjE2MX0.0AGqTJVzy_SYHmzv14qXeBQ05CFYz69SZdgR6f1YR3A";
+window.addEventListener('load', function(){
+  const supa = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  initMenu(supa);
+});
+</script>
+</head>
+
+<body>
+<header>
+  <img src="logo.png" alt="logo">
+</header>
+<div class='slider'></div>
+<header style='display:none'>
+  <img src="logo.png" alt="logo">
+  <h1>منيو المطعم</h1>
+  <div class="cart-btn" onclick="toggleCart()">🛒 السلة <span id="cartCount">0</span></div>
+</header>
+
+<main>
+  <div class="tabs" id="categories"></div>
+  <section id="menu" class="grid two-per-row"></section>
+</main>
+
+<aside class="cart-panel" id="cartPanel">
+  <h3>السلة</h3>
+  <div id="cartItems"></div>
+  <div class="cart-total">المجموع: <span id="cartTotal">0</span> د.ع</div>
+
+  <div class="order-type" style="margin-top:10px;">
+    <label>نوع الطلب:</label>
+    <select id="orderType" onchange="toggleTableInput()">
+      <option value="takeaway">سفري</option>
+      <option value="table">على طاولة</option>
+    </select>
+
+    <input id="tableNumber" placeholder="رقم الطاولة" 
+           style="display:none;margin-top:8px;width:100%;padding:8px;">
+  </div>
+
+  <button onclick="checkout()">ادفع</button>
+  <button onclick="toggleCart()">إغلاق</button>
+</aside>
+</body>
+</html>

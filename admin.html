@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لوحة التحكم</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="admin.js"></script>
+<script>
+const SUPABASE_URL = "https://pzjjgtyumzjeqapfejbs.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB6ampndHl1bXpqZXFhcGZlamJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM3NTYxNjEsImV4cCI6MjA3OTMzMjE2MX0.0AGqTJVzy_SYHmzv14qXeBQ05CFYz69SZdgR6f1YR3A";
+window.addEventListener('load',()=>{
+  const supa = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  initAdmin(supa);
+});
+</script>
+</head>
+
+<body>
+<div style="display:flex;justify-content:space-between;align-items:center;"><h2>لوحة التحكم</h2><a href="appearance.html" style="background:var(--accent);color:#000;padding:8px 12px;border-radius:6px;text-decoration:none">تحكم المظهر</a></div>\n<div class="admin-container">
+
+  <h2>لوحة التحكم</h2>
+
+  <!-- أقسام -->
+  <section class="admin-block">
+    <h3>الأقسام</h3>
+    <input id="catName">
+    <button onclick="addCategory()">أضف قسم</button>
+    <div id="catsList"></div>
+  </section>
+
+  <!-- منتجات -->
+  <section class="admin-block">
+    <h3>المنتجات</h3>
+    <input id="pId" type="hidden">
+    <input id="pName" placeholder="اسم المنتج">
+    <input id="pPrice" placeholder="السعر" type="number">
+    <select id="pCat"></select>
+    <input id="pImg" type="file">
+    <button onclick="saveProduct()">حفظ</button>
+
+    <table class="products-table">
+      <thead><tr><th>اسم</th><th>سعر</th><th>إدارة</th></tr></thead>
+      <tbody id="productsList"></tbody>
+    </table>
+  </section>
+
+  <!-- الطلبات -->
+  <section class="admin-block">
+    <h3>الطلبات</h3>
+    <table class="products-table">
+      <thead>
+        <tr><th>رقم</th><th>النوع</th><th>الطاولة</th><th>المجموع</th><th>الحالة</th><th>وقت</th><th>إدارة</th></tr>
+      </thead>
+      <tbody id="ordersList"></tbody>
+    </table>
+  </section>
+
+</div>
+</body>
+</html>

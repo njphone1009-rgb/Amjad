@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحكم المظهر المتقدم - Amjad Coffee</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+</head>
+<body style="font-family:var(--font-family);background:var(--bg-color);color:var(--text);padding:18px">
+
+<h1 style="text-align:center;margin-bottom:18px">لوحة تحكم المظهر المتقدمة</h1>
+
+<div class="appearance-panel">
+  <div class="appearance-tabs" id="tabs">
+    <div class="appearance-tab active" data-tab="general">عام</div>
+    <div class="appearance-tab" data-tab="logo">الشعار</div>
+    <div class="appearance-tab" data-tab="images">الصور / سلايدر</div>
+    <div class="appearance-tab" data-tab="cards">تصميم الكروت</div>
+    <div class="appearance-tab" data-tab="fonts">الخطوط</div>
+    <div class="appearance-tab" data-tab="colors">الألوان</div>
+    <div class="appearance-tab" data-tab="advanced">متقدم</div>
+  </div>
+
+  <div class="appearance-grid">
+    <div class="appearance-controls" id="controls">
+      <!-- General -->
+      <div class="tab-panel" data-panel="general">
+        <div class="ap-row"><label>إظهار السلايدر:</label><input id="showSlider" type="checkbox"></div>
+        <div class="ap-row"><label>ارتفاع الهيدر (px):</label><input id="logoHeight" class="input" type="number" value="200"></div>
+        <div class="ap-row"><label>ارتفاع صور المنتجات (px):</label><input id="thumbHeight" class="input" type="number" value="320"></div>
+        <div class="ap-row"><label>تصميم العرض:</label><select id="layoutMode" class="input"><option value="two">شبكة 2</option><option value="three">شبكة 3</option><option value="large">كارت كبير</option></select></div>
+      </div>
+
+      <!-- Logo -->
+      <div class="tab-panel" data-panel="logo" style="display:none">
+        <div class="ap-row"><label>رفع شعار (PNG / JPG):</label><input id="logoFile" type="file" accept="image/*"></div>
+        <div class="ap-row"><label>تكبير الشعار (scale):</label><input id="logoScale" class="input" type="range" min="50" max="200" value="100"></div>
+        <div class="ap-row"><label>موضع الشعار:</label><select id="logoPosition" class="input"><option value="center">وسط</option><option value="left">يسار</option><option value="right">يمين</option></select></div>
+      </div>
+
+      <!-- Images / Slider -->
+      <div class="tab-panel" data-panel="images" style="display:none">
+        <div class="ap-row"><label>رفع صورة سلايدر:</label><input id="sliderFile" type="file" accept="image/*"></div>
+        <div class="ap-row"><label>سرعة السلايدر (ms):</label><input id="sliderSpeed" class="input" type="number" value="3000"></div>
+        <div class="ap-row"><label>object-fit للصور:</label><select id="imageFit" class="input"><option value="cover">cover</option><option value="contain">contain</option></select></div>
+      </div>
+
+      <!-- Cards -->
+      <div class="tab-panel" data-panel="cards" style="display:none">
+        <div class="ap-row"><label>عرض الكارت (px):</label><input id="cardWidth" class="input" type="text" value="100%"></div>
+        <div class="ap-row"><label>نصف القطر (border-radius px):</label><input id="cardRadius" class="input" type="number" value="12"></div>
+        <div class="ap-row"><label>ظل الكارت (enable):</label><input id="cardShadow" type="checkbox" checked></div>
+        <div class="ap-row"><label>تكبير صور المنتج (zoom):</label><input id="thumbZoom" class="input" type="range" min="100" max="200" value="100"></div>
+      </div>
+
+      <!-- Fonts -->
+      <div class="tab-panel" data-panel="fonts" style="display:none">
+        <div class="ap-row"><label>اختر خط من Google Fonts:</label><select id="fontFamily" class="input"><option value="'Cairo', sans-serif">Cairo</option><option value="'Tajawal', sans-serif">Tajawal</option><option value="'Roboto', sans-serif">Roboto</option><option value="'Playfair Display', serif">Playfair Display</option></select></div>
+        <div class="ap-row"><label>حجم عنوان المنتج (px):</label><input id="titleSize" class="input" type="number" value="18"></div>
+        <div class="ap-row"><label>حجم السعر (px):</label><input id="priceSize" class="input" type="number" value="20"></div>
+      </div>
+
+      <!-- Colors -->
+      <div class="tab-panel" data-panel="colors" style="display:none">
+        <div class="ap-row"><label>لون الخلفية:</label><input id="bgColor" type="color" value="#1a1a1a"><span class="color-swatch" id="swBg"></span></div>
+        <div class="ap-row"><label>لون الذهبي (Accent):</label><input id="accentColor" type="color" value="#a88940"><span class="color-swatch" id="swAccent"></span></div>
+        <div class="tab-panel" data-panel="colors" style="display:none">
+        <div class="ap-row"><label>لون النص:</label><input id="textColor" type="color" value="#f5f5f5"><span class="color-swatch" id="swText"></span></div>
+        <div class="ap-row"><label>لون البطاقات:</label><input id="cardColor" type="color" value="#0f0f0f"><span class="color-swatch" id="swCard"></span></div>
+      </div>
+
+      <!-- Advanced -->
+      <div class="tab-panel" data-panel="advanced" style="display:none">
+        <div class="ap-row"><label>Theme Mode:</label><select id="themeMode" class="input"><option value="dark">داكن</option><option value="light">فاتح</option></select></div>
+        <div class="ap-row"><label>Layout Preset:</label><select id="layoutPreset" class="input"><option value="montana">Montana</option><option value="modern">Modern</option><option value="minimal">Minimal</option></select></div>
+        <div class="ap-row"><label>إعادة ضبط الإعدادات:</label><button id="resetBtn" class="small-btn">Reset</button></div>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button id="applyBtn" class="small-btn">تطبيق</button>
+        <button id="saveBtn" class="small-btn">حفظ في القاعدة</button>
+        <button id="previewBtn" class="small-btn">معاينة منفصلة</button>
+      </div>
+
+    </div>
+
+    <div class="appearance-preview" id="preview">
+      <div class="preview-header" id="previewHeader"><img src="logo.png" id="previewLogo"></div>
+      <div style="padding-top:12px">
+        <div class="preview-grid" id="previewGrid">
+          <div class="preview-card">
+            <div class="preview-thumb"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=800"></div>
+            <div class="preview-body">
+              <div><h3>اسم المنتج</h3><div class="price">5000 د.ع</div></div>
+              <div><button class="small-btn">إضافة</button></div>
+            </div>
+          </div>
+          <div class="preview-card">
+            <div class="preview-thumb"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800"></div>
+            <div class="preview-body">
+              <div><h3>اسم المنتج 2</h3><div class="price">10000 د.ع</div></div>
+              <div><button class="small-btn">إضافة</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://pzjjgtyumzjeqapfejbs.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB6ampndHl1bXpqZXFhcGZlamJzIiwicm9zIjoibm9uZSIsImlhdCI6MTc2Mzc1NjE2MSwiZXhwIjoyMDc5MzMyMTYxfQ.0AGqTJVzy_SYHmzv14qXeBQ05CFYz69SZdgR6f1YR3A";
+const supa = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+function q(sel){ return document.querySelector(sel); }
+function qa(sel){ return Array.from(document.querySelectorAll(sel)); }
+
+qa('.appearance-tab').forEach(t=>t.addEventListener('click',()=>{
+  qa('.appearance-tab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  const panel = t.getAttribute('data-tab');
+  qa('.tab-panel').forEach(p=>p.style.display='none');
+  document.querySelector('[data-panel="'+panel+'"]').style.display='block';
+}));
+
+async function loadSettings(){
+  try{
+    const { data } = await supa.from('settings').select('*').limit(1).single();
+    if(!data) return;
+    q('#showSlider').checked = data.show_slider;
+    q('#logoHeight').value = data.logo_height || 200;
+    q('#thumbHeight').value = data.thumb_height || 320;
+    q('#titleSize').value = data.title_size || 18;
+    q('#priceSize').value = data.price_size || 20;
+    q('#bgColor').value = data.bg_color || '#1a1a1a';
+    q('#accentColor').value = data.accent_color || '#a88940';
+    q('#textColor').value = data.text_color || '#f5f5f5';
+    q('#cardColor').value = data.card_color || '#0f0f0f';
+    q('#fontFamily').value = data.font_family || "'Cairo', sans-serif";
+    q('#layoutMode').value = data.layout_mode || 'two';
+    if(data.logo_url) q('#previewLogo').src = data.logo_url;
+    if(data.slider_urls) {
+      q('#previewHeader img').src = data.slider_urls[0] || q('#previewLogo').src;
+    }
+    applySettings(data);
+  }catch(e){ console.warn('loadSettings',e); }
+}
+
+function applySettings(s){
+  if(!s) return;
+  document.documentElement.style.setProperty('--logo-header-height', (s.logo_height||200)+'px');
+  document.documentElement.style.setProperty('--thumb-height', (s.thumb_height||320)+'px');
+  document.documentElement.style.setProperty('--title-size', (s.title_size||18)+'px');
+  document.documentElement.style.setProperty('--price-size', (s.price_size||20)+'px');
+  document.documentElement.style.setProperty('--bg-color', s.bg_color || '#1a1a1a');
+  document.documentElement.style.setProperty('--accent', s.accent_color || '#a88940');
+  document.documentElement.style.setProperty('--text', s.text_color || '#f5f5f5');
+  document.documentElement.style.setProperty('--panel-bg', s.card_color || '#0f0f0f');
+  document.documentElement.style.setProperty('--font-family', s.font_family || "'Cairo',sans-serif");
+  q('#previewHeader').style.height = (s.logo_height||200) + 'px';
+  if(s.logo_scale) q('#previewLogo').style.transform = 'scale(' + (s.logo_scale/100) + ')';
+}
+
+async function uploadFileToBucket(file, prefix){
+  if(!file) return null;
+  const fileName = prefix + '_' + Date.now() + '_' + file.name;
+  const { data, error } = await supa.storage.from('product-images').upload(fileName, file, { upsert: true });
+  if(error){ alert('Upload error: '+error.message); return null; }
+  const url = supa.storage.from('product-images').getPublicUrl(fileName).data.publicUrl;
+  return url;
+}
+
+async function saveSettings(){
+  try{
+    const logoFile = q('#logoFile').files[0];
+    let logoUrl = q('#previewLogo').src || null;
+    if(logoFile){ const u = await uploadFileToBucket(logoFile,'logo'); if(u) logoUrl = u; }
+
+    const sliderFile = q('#sliderFile').files[0];
+    let sliderUrls = [];
+    if(sliderFile){ const s = await uploadFileToBucket(sliderFile,'slider'); if(s) sliderUrls.push(s); }
+
+    const payload = {
+      id:1,
+      show_slider: q('#showSlider').checked,
+      logo_height: Number(q('#logoHeight').value),
+      logo_scale: Number(q('#logoScale')? q('#logoScale').value : 100),
+      logo_position: q('#logoPosition').value,
+      thumb_height: Number(q('#thumbHeight').value),
+      title_size: Number(q('#titleSize').value),
+      price_size: Number(q('#priceSize').value),
+      bg_color: q('#bgColor').value,
+      accent_color: q('#accentColor').value,
+      text_color: q('#textColor').value || '#f5f5f5',
+      card_color: q('#cardColor').value || '#0f0f0f',
+      font_family: q('#fontFamily').value || "'Cairo', sans-serif",
+      layout_mode: q('#layoutMode').value || 'two',
+      logo_url: logoUrl,
+      slider_urls: sliderUrls.length ? sliderUrls : null
+    };
+    const { data, error } = await supa.from('settings').upsert([payload]);
+    if(error){ alert('خطأ بالحفظ: '+error.message); return; }
+    alert('تم الحفظ بنجاح');
+    applySettings(payload);
+    if(payload.logo_url) q('#previewLogo').src = payload.logo_url;
+  }catch(e){ alert('Save failed: '+e.message); }
+}
+
+q('#applyBtn').addEventListener('click', ()=>{
+  const s = {
+    logo_height: Number(q('#logoHeight').value),
+    thumb_height: Number(q('#thumbHeight').value),
+    title_size: Number(q('#titleSize').value),
+    price_size: Number(q('#priceSize').value),
+    bg_color: q('#bgColor').value,
+    accent_color: q('#accentColor').value,
+    text_color: q('#textColor').value,
+    card_color: q('#cardColor').value,
+    font_family: q('#fontFamily').value
+  };
+  applySettings(s);
+});
+
+q('#saveBtn').addEventListener('click', saveSettings);
+q('#previewBtn').addEventListener('click', ()=>{ window.open('index.html?preview=1','preview').focus(); });
+q('#resetBtn').addEventListener('click', async ()=>{ if(!confirm('هل تريد إعادة ضبط كل الإعدادات؟')) return; const { error } = await supa.from('settings').delete().eq('id',1); if(error){ alert('خطأ أثناء إعادة الضبط: '+error.message); return; } alert('تمت إعادة الضبط'); location.reload(); });
+
+window.addEventListener('load', loadSettings);
+</script>
+</body>
+</html>
